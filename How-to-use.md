@@ -18,7 +18,7 @@ To find the BGM files, extract all of the BUILD.DAT contents with [GUT Archive T
 
 This file size ranges from 600mb-1100mb; that is the .bd file that contains music data (in this case `00000001.bd`)
 
-You will also need the BGM info file, which is always one ID below the BGM content file (in this case `00000000.bin`)
+You will also need the BGM info file, which is always one ID lower the BGM content file (in this case `00000000.bin`)
 
 ![sound2](https://github.com/user-attachments/assets/36422f31-2450-4847-bc8b-6cb3c965ece8)
 
