@@ -59,6 +59,8 @@ Remember to set the Interleave to 1000 bytes ( very rarely 2000 bytes + frequenc
 
 Save and process the file.
 
+**Note:** When you switch settings and files in MFAudio around it sometimes generates garbage; if imported music doesn't play ingame than that could be why
+
 ### 3. Import it with GNK Sound Tools
 
 You will need to name your file the same way as the file you want to replace.
