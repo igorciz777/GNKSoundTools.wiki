@@ -38,6 +38,8 @@ Main use is for playback (MFAudio doesn't support stereo VAGi files, so you will
 
 # Importing BGM
 
+You can go to Step 3 if you're importing .RAW file music from another game
+
 ### 1. Prepare a .wav 16bit PCM music file
 
 You can easily do this with Audacity
