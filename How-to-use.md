@@ -109,7 +109,7 @@ After choosing a pair, run the `-sv` command to extract sound files from them
 ***
 # Importing Sound Effects
 
-### 1. Prepare a .wav 16bit PCM sound effect file
+### 1. Prepare a MONO .wav 16bit PCM sound effect file
 
 > [!CAUTION]
 > Sound effects which are longer/bigger than the original tend to break the music playback in-game.
@@ -118,6 +118,7 @@ You can easily do this with Audacity
 
 ![auda1](https://github.com/user-attachments/assets/05cd76ff-e17a-4a58-b2ee-cc5bbeeb3788)
 ![auda2](https://github.com/user-attachments/assets/e1c3f845-b490-4dbf-a912-de3e43a5a38f)
+![mono](https://github.com/user-attachments/assets/6e8582a0-64b2-46ca-b78a-f1ec045d1d40)
 
 Any other converter will _**probably**_ work fine
 
