@@ -61,7 +61,7 @@ Remember to set the Interleave to 1000 bytes ( very rarely 2000 bytes + frequenc
 
 Save and process the file.
 
-**Note:** When you switch settings and files in MFAudio around it sometimes generates garbage; if imported music doesn't play ingame than that could be why
+**Note:** When you switch settings and files in MFAudio around it sometimes generates garbage; if imported music doesn't play ingame then that could be why
 
 ### 3. Import it with GNK Sound Tools
 
@@ -89,7 +89,7 @@ Import the `.bin` and `.bd` file with [GUT Archive Tools](https://github.com/igo
 
 Sound effects are located in files which are always a pair of hd (header data) and bd (ADPCM data) files.
 
-In some games it's a block of hd's than a block of bd's which makes finding the pairs a bit difficult (for example Kaido Racer)
+In some games it's a block of hd's then a block of bd's which makes finding the pairs a bit difficult (for example Kaido Racer)
 
 ![hdbd1](https://github.com/user-attachments/assets/154a7c8a-f555-4e30-88bb-498c1526d7a5)
 
