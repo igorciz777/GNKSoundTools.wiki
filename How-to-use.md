@@ -56,6 +56,10 @@ the rest of the parameters should stay the same for all music files, the details
 psxavenc.exe -t vagi -f 44100 -a 0x10 -c 2 -i 0x1000 -L .\input.mp4 output.VAG
 ```
 
+You could also try generating .ADS files with other tools, i tried MFAudio SS2 Compressed encoding and it does play but it doesn't loop
+
+psxavenc ADPCM data looks the closest to the original files
+
 ### 2. Import it with GNK Sound Tools
 
 You will need to name your file the same way as the file you want to replace.
