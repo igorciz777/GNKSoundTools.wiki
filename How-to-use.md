@@ -48,16 +48,11 @@ You will need to change the -f and -i parameter according to the original bgm fi
 
 - -i is the interleave, programs like MFAudio show it in hex - that's why there is a `0x` in `0x1000`
 
-for the interleave, you will need to subtract 0x10 (or 16) from it, this is so that psxavenc generates a blank line of 0's for the start of each chunk of audio
-
-so for example, 0x1000 (4096) will turn into 0xFF0 (4080), 0x2000 to 0x1FF0, etc.
-
 the rest of the parameters should stay the same for all music files, the details are listed in psxavenc
 
 ```
-psxavenc.exe -t vagi -f 44100 -a 0x20 -c 2 -i 0xFF0 -L .\input.mp4 output.VAG
+psxavenc.exe -t vagi -f 44100 -a 0x10 -c 2 -i 0x1000 -L .\input.mp4 output.VAG
 ```
-this will generate a 44100hz, 0x1000 byte interleave, looped audio file
 
 ### 2. Import it with GNK Sound Tools
 
