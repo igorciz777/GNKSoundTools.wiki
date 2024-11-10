@@ -26,6 +26,8 @@ Now you can use GNK Sound Tools to extract the BGM files
 
 ### 2. Extract ADS files
 
+(When you extract modified files that you previously imported, the files might lose correct interleave value info and not play correctly)
+
 You can extract the BGM files into the ADS (PSF2) format by using the `-mv` command
 
 You can play .ADS files with MFAudio, it will automatically set the correct frequency and interleave
