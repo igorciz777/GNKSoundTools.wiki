@@ -24,58 +24,47 @@ You will also need the BGM info file, which is always one ID lower than the BGM 
 
 Now you can use GNK Sound Tools to extract the BGM files
 
-### 2. Extract RAW files
+### 2. Extract ADS files
 
-You can extract the BGM files into the RAW format by using the `-er` command
+You can extract the BGM files into the ADS (PSF2) format by using the `-mv` command
 
-Extracting all music files into the RAW format allows to swap music between games without any additional conversion
+You can play .ADS files with MFAudio, it will automatically set the correct frequency and interleave
 
-### 3. Extract VAGi files
-
-You can extract the BGM files into the Sony VAG format by using the `-ev` command
-
-Main use is for playback (MFAudio doesn't support stereo VAGi files, so you will need to manually change the interleave to 1000 or 2000)
 ***
 # Importing BGM
 
-You can go to Step 3 if you're importing .RAW file music from another game
+You can go to Step 2 if you're importing .ADS file music from another game
 
-### 1. Prepare a .wav 16bit PCM music file
+### 1. Convert your music file with psxavenc
 
-You can easily do this with Audacity
+[psxavenc](https://github.com/WonderfulToolchain/psxavenc) is a PS1 tool that allows to encode any music file
+to a SPU-ADPCM audio stream, which is probably also the thing used in ADS files 
 
-![auda1](https://github.com/user-attachments/assets/05cd76ff-e17a-4a58-b2ee-cc5bbeeb3788)
-![auda2](https://github.com/user-attachments/assets/e1c3f845-b490-4dbf-a912-de3e43a5a38f)
+Convert your input file into the VAGi format (input format doesn't matter, psxavenc uses ffmpeg)
 
-Any other converter will _**probably**_ work fine
+You will need to change the -f and -i parameter according to the original bgm file
 
-### 2. Convert your music file with MFAudio
+- -f is the frequency in Hz
 
-[MFAudio](https://www.zophar.net/utilities/ps2util/mfaudio-1-1.html) is quite old, but it's the only thing I found that works 
+- -i is the interleave, programs like MFAudio show it in hex - that's why there is a `0x` in `0x1000`
 
-Open your .wav file as the input file and select RAW Compressed ADPCM as the output file
+the rest of the parameters should stay the same for all music files, the details are listed in psxavenc
 
-![mfaud](https://github.com/user-attachments/assets/efae7b8b-d930-4256-ab8e-899f965f69cf)
+```
+psxavenc.exe -t vagi -f 44100 -a 0x10 -c 2 -i 0x1000 -L .\input.mp4 output.VAG
+```
 
-Remember to set the Interleave to 1000 bytes ( very rarely 2000 bytes + frequency at 48000Hz )
-
-Save and process the file.
-
-**Note:** When you switch settings and files in MFAudio around it sometimes generates garbage; if imported music doesn't play ingame then that could be why
-
-### 3. Import it with GNK Sound Tools
+### 2. Import it with GNK Sound Tools
 
 You will need to name your file the same way as the file you want to replace.
 
-You can list all track names with the `-l` command
+You can list all track names with the `-ml` command
 
 ![powershell1](https://github.com/user-attachments/assets/298ca66f-9c02-44a6-a04f-5dd465e00e71)
 
-Let's replace the CARSHOP track; name the file `<ID4>_<name>.RAW`, where `<ID4>` is the 4-digit ID and `<name>` the track name
+Let's replace the CARSHOP track; name the file `<ID4>_<name>.VAG` (or `<ID4>_<name>.ADS`), where `<ID4>` is the 4-digit ID and `<name>` the track name
 
-![in](https://github.com/user-attachments/assets/692f0063-6163-4162-8873-238599da8d4c)
-
-Now import it into the BGM info + BGM content files using the -i command (How to find those two files is explained @ [Extracting BGM](#extracting-bgm))
+Now import it into the BGM info + BGM content files using the -mi command (How to find those two files is explained @ [Extracting BGM](#extracting-bgm))
 
 ![carshoip](https://github.com/user-attachments/assets/982de8ac-779c-4858-87de-892ecd6b60f2)
 
