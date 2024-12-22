@@ -39,9 +39,7 @@ You can go to Step 2 if you're importing .ADS file music from another game
 
 ### 1. Convert your music file with psxavenc
 
-The best compatible tool to generate ADS BGM files is 'ps2str' which is a part of the official PS2SDK, thus (technically) not available to the public
-
-If you do not have access you can try this open-source tool which is a bit less compatible:
+I couldn't find a good public tool that generates ps2 SPU2 streams so this is the closest compatible thing:
 
 [psxavenc](https://github.com/WonderfulToolchain/psxavenc) is a PS1 tool that allows to encode any music file
 to a SPU-ADPCM audio stream
