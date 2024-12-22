@@ -39,8 +39,12 @@ You can go to Step 2 if you're importing .ADS file music from another game
 
 ### 1. Convert your music file with psxavenc
 
+The best compatible tool to generate ADS BGM files is 'ps2str' which is a part of the official PS2SDK, thus (technically) not available to the public
+
+If you do not have access you can try this open-source tool which is a bit less compatible:
+
 [psxavenc](https://github.com/WonderfulToolchain/psxavenc) is a PS1 tool that allows to encode any music file
-to a SPU-ADPCM audio stream, which is probably also the thing used in ADS files 
+to a SPU-ADPCM audio stream
 
 Convert your input file into the VAGi format (input format doesn't matter, psxavenc uses ffmpeg)
 
@@ -53,12 +57,8 @@ You will need to change the -f and -i parameter according to the original bgm fi
 the rest of the parameters should stay the same for all music files, the details are listed in psxavenc
 
 ```
-psxavenc.exe -t vagi -f 44100 -a 0x10 -c 2 -i 0x1000 -L .\input.mp4 output.VAG
+psxavenc.exe -t vagi -f 44100 -c 2 -i 0x1000 -L .\input.mp4 output.VAG
 ```
-
-You could also try generating .ADS files with other tools, i tried MFAudio SS2 Compressed encoding and it does play but it doesn't loop
-
-psxavenc ADPCM data looks the closest to the original files
 
 ### 2. Import it with GNK Sound Tools
 
